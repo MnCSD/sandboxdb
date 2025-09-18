@@ -1,0 +1,31 @@
+{
+  "name": "sandboxdb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable Micro-Databases - CLI-first SaaS for extracting safe, minimal, and shareable database slices",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "node package-scripts.js dev",
+    "dev:web": "npm run dev --workspace=packages/web",
+    "dev:server": "npm run dev --workspace=apps/server",
+    "lint": "npm run lint --workspaces --if-present",
+    "type-check": "npm run type-check --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "cli": "node packages/cli/dist/index.js",
+    "setup": "node package-scripts.js setup",
+    "test-cli": "node package-scripts.js test-cli"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

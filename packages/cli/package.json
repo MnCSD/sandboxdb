@@ -1,0 +1,35 @@
+{
+  "name": "@sandboxdb/cli",
+  "version": "0.1.0",
+  "description": "SandboxDB CLI tool for database slice extraction and management",
+  "main": "dist/index.js",
+  "bin": {
+    "sandboxdb": "dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@sandboxdb/types": "file:../types",
+    "commander": "^11.0.0",
+    "enquirer": "^2.4.1",
+    "chalk": "^4.1.2",
+    "ora": "^7.0.1",
+    "table": "^6.8.1",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^7.2.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

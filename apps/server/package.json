@@ -1,0 +1,35 @@
+{
+  "name": "@sandboxdb/server",
+  "version": "0.1.0",
+  "description": "SandboxDB API server",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@sandboxdb/types": "file:../../packages/types",
+    "@sandboxdb/core": "file:../../packages/core",
+    "fastify": "^4.24.3",
+    "@fastify/cors": "^8.4.0",
+    "@fastify/jwt": "^7.2.4",
+    "bcrypt": "^5.1.1",
+    "zod": "^3.22.4",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/bcrypt": "^5.0.2",
+    "tsx": "^4.6.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0",
+    "drizzle-kit": "^0.20.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

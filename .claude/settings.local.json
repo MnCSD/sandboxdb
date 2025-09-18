@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm cache clean:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run cli:*)",
+      "Read(//c/Users/MariosNikolopoulos/.sandboxdb/**)",
+      "Bash(npm pack)",
+      "Bash(sandboxdb source:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

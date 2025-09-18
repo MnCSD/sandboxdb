@@ -1,0 +1,32 @@
+{
+  "name": "@sandboxdb/core",
+  "version": "0.1.0",
+  "description": "Core business logic for SandboxDB",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@sandboxdb/types": "file:../types",
+    "@faker-js/faker": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.10.2",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  }
+}
