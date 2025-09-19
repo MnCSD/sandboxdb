@@ -9,7 +9,7 @@ const CREDENTIALS_FILE = join(CONFIG_DIR, 'credentials.json');
 const PROJECT_CONFIG_FILE = '.sandboxdbrc';
 
 const DEFAULT_CONFIG: CLIConfig = {
-  apiUrl: 'http://localhost:3001/api',
+  apiUrl: 'http://localhost:3002/api',
   defaultMaskingProfile: 'pii-defaults',
   defaultOutputFormat: 'duckdb',
   verboseLogging: false,

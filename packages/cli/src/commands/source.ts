@@ -1,4 +1,5 @@
 import { Command } from 'commander';
+import chalk from 'chalk';
 import { ApiClient } from '../utils/api';
 import { output } from '../utils/output';
 import { inputText, selectOption, confirmAction } from '../utils/prompts';
@@ -79,14 +80,48 @@ const listCommand = new Command('list')
           return;
         }
 
-        const tableData = response.data.map(source => [
-          source.name,
-          source.type,
-          source.isReadOnly ? 'Yes' : 'No',
-          new Date(source.createdAt).toLocaleDateString(),
-        ]);
+        const tableData = response.data.map(source => {
+          const dbType = source.type.toUpperCase();
+          const typeColor = source.type === 'postgres' ? chalk.blue(dbType) : chalk.yellow(dbType);
+          const readOnlyStatus = source.isReadOnly ?
+            chalk.yellow('🔒 Read-only') :
+            chalk.green('✏️  Read-write');
+          const createdDate = new Date(source.createdAt).toLocaleDateString();
 
-        output.table(tableData, ['Name', 'Type', 'Read-only', 'Created']);
+          // Extract hostname from connection URL for display
+          let host = 'Unknown';
+          try {
+            const url = new URL(source.connectionUrl);
+            host = url.hostname;
+            // Truncate long hostnames but keep them readable
+            if (host.length > 18) {
+              host = host.substring(0, 15) + '...';
+            }
+          } catch {
+            // If URL parsing fails, keep 'Unknown'
+          }
+
+          return [
+            chalk.bold.cyan(source.name),
+            typeColor,
+            readOnlyStatus,
+            chalk.gray(createdDate),
+            chalk.dim(host)
+          ];
+        });
+
+        // Add a header and count
+        output.log('');
+        output.log(chalk.bold.magenta(`📊 Database Sources (${response.data.length})`));
+        output.log('');
+
+        output.table(tableData, [
+          chalk.bold('Name'),
+          chalk.bold('Type'),
+          chalk.bold('Access'),
+          chalk.bold('Created'),
+          chalk.bold('Host')
+        ]);
       } else {
         output.error(response.error || 'Failed to list sources');
       }

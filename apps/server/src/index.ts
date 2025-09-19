@@ -17,7 +17,7 @@ async function start() {
   try {
     // Register plugins
     await server.register(cors, {
-      origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+      origin: process.env.CORS_ORIGIN || ['http://localhost:3000', 'http://localhost:3002'],
       credentials: true,
     });
 

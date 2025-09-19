@@ -48,7 +48,64 @@ export class Output {
 
   table(data: any[][], headers?: string[]): void {
     const tableData = headers ? [headers, ...data] : data;
-    console.log(table(tableData));
+
+    const config = {
+      border: {
+        topBody: '─',
+        topJoin: '┬',
+        topLeft: '┌',
+        topRight: '┐',
+        bottomBody: '─',
+        bottomJoin: '┴',
+        bottomLeft: '└',
+        bottomRight: '┘',
+        bodyLeft: '│',
+        bodyRight: '│',
+        bodyJoin: '│',
+        joinBody: '─',
+        joinLeft: '├',
+        joinRight: '┤',
+        joinJoin: '┼'
+      },
+      columns: headers ? this.getColumnConfig(headers.length) : undefined
+    };
+
+    console.log(table(tableData, config));
+  }
+
+  private getColumnConfig(columnCount: number) {
+    // Configuration for main source table (5 columns)
+    if (columnCount === 5) {
+      return {
+        0: { alignment: 'left', width: 14 },
+        1: { alignment: 'center', width: 10 },
+        2: { alignment: 'center', width: 14 },
+        3: { alignment: 'center', width: 12 },
+        4: { alignment: 'left', width: 20 }
+      };
+    }
+
+    // Configuration for plan tables (4 columns)
+    if (columnCount === 4) {
+      return {
+        0: { alignment: 'left', width: 16 },
+        1: { alignment: 'center', width: 12 },
+        2: { alignment: 'center', width: 12 },
+        3: { alignment: 'center', width: 8 }
+      };
+    }
+
+    // Configuration for detailed column info (3 columns)
+    if (columnCount === 3) {
+      return {
+        0: { alignment: 'left', width: 20 },
+        1: { alignment: 'left', width: 15 },
+        2: { alignment: 'center', width: 10 }
+      };
+    }
+
+    // Default configuration
+    return undefined;
   }
 
   json(data: any): void {
